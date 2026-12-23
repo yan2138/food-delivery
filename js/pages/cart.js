@@ -88,8 +88,34 @@ function loadLocalCart() {
   checkoutBtn.style.opacity = '1';
 
   checkoutBtn.onclick = () => {
-    alert('Order placed successfully! (Local demo mode)');
+    const orderCart = getLocalCart();
+    if (orderCart.length === 0) {
+      return;
+    }
+
+    const orderTotal = orderCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    let address = 'Default Address';
+    try {
+      const currentUser = JSON.parse(localStorage.getItem('demoCurrentUser') || 'null');
+      if (currentUser && currentUser.address) {
+        address = currentUser.address;
+      }
+    } catch (error) {
+      // Keep the default address if the stored user data is invalid.
+    }
+
+    api.createLocalOrder({
+      id: Date.now(),
+      status: 'Ordered',
+      orderTime: new Date().toISOString(),
+      deliveryTime: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+      price: Number(orderTotal.toFixed(2)),
+      address,
+      items: orderCart.map((item) => ({ ...item }))
+    });
+
     saveLocalCart([]);
+    alert('Order placed successfully!');
     navigate('/orders');
   };
 }
