@@ -21,6 +21,7 @@ const store = {
     this.user = null;
     this.cart = [];
     localStorage.removeItem('token');
+    localStorage.removeItem('demoCurrentUser');
     window.history.pushState({}, '', '/login');
     route();
   }

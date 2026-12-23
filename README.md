@@ -14,7 +14,7 @@ Frontend study project for a food delivery service, built with pure native web t
 The application follows a Single Page Application (SPA) architecture:
 - **Router**: `js/utils/router.js` handles client-side navigation and the route guard.
 - **State Management**: `js/state/store.js` manages the session token and auth helpers; the cart helpers live in `home.js` and `cart.js`.
-- **API Layer**: `js/api/api.js` wraps Fetch calls to the course account/order API.
+- **API Layer**: `js/api/api.js` wraps Fetch calls to the course account/order API and falls back to local demo data when the API is unavailable.
 - **Pages**: Individual modules in `js/pages/` render the UI.
 
 ![Architecture Diagram](./architecture.png)
@@ -74,7 +74,7 @@ See [04 Local setup and troubleshooting](https://pm.kreosoft.ru/kb?doc=01a0e659-
    ```
 3. Open `http://localhost:8000/` in a modern browser.
 
-Do not open `index.html` directly from the file system: the router uses the History API and expects an HTTP path such as `/`. Account, profile, and order pages also need the course API to be reachable.
+Do not open `index.html` directly from the file system: the router uses the History API and expects an HTTP path such as `/`. The app tries the course API first; if it is unreachable, account, profile, and order flows use the local demo fallback described below.
 
 ## Knowledge Base
 
@@ -91,6 +91,9 @@ Do not open `index.html` directly from the file system: the router uses the Hist
 ## Notes
 - The cart is stored in LocalStorage under the `cart` key.
 - The session token is stored in LocalStorage under the `token` key.
-- Account, profile, and order data come from `https://food-delivery.int.kreosoft.space/api`; the orders page falls back to a demo order when the API returns nothing or fails.
-- The checkout flow clears the cart and navigates to the orders page; it does not create an order through the API.
+- Account, profile, and order data normally come from `https://food-delivery.int.kreosoft.space/api`; if the API is unreachable, the app falls back to local demo data in LocalStorage.
+- The seeded demo account is `demo@food.local` / `demo1234`. Additional accounts can be registered locally while the API is unavailable.
+- Checkout creates a local order (stored under the `demoOrders` LocalStorage key) and navigates to the orders page; local orders are shown alongside any orders returned by the API.
+- The demo fallback stores users under `demoUsers` and the active demo user under `demoCurrentUser`; the demo account's password is stored as a SHA-256 hash.
+- The API wrapper uses a 3-second request timeout and remembers that the API is unavailable until the page is reloaded.
 - The repository `knowledge/` folder contains starter text copies; the Kreo PM knowledge base is the source of truth.

@@ -9,6 +9,9 @@ function renderLogin() {
       <button type="submit">Login</button>
     </form>
     <p>No account? <a href="/registration" onclick="event.preventDefault(); navigate('/registration')">Register</a></p>
+    <p style="font-size: 14px; color: #666;">
+      Demo account (works without the course API): <strong>demo@food.local</strong> / <strong>demo1234</strong>
+    </p>
   `;
 
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
