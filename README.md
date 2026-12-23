@@ -6,20 +6,21 @@ Frontend study project for a food delivery service, built with pure native web t
 - **HTML5**
 - **CSS3**
 - **Vanilla JavaScript** (ES6+)
-- **Client-side routing** with History API
-- **LocalStorage** for data persistence
+- **Client-side routing** with the History API
+- **LocalStorage** for the cart and the session token
+- **Fetch API** for the account and order endpoints
 
 ## Architecture Overview
 The application follows a Single Page Application (SPA) architecture:
-- **Router**: `js/utils/router.js` handles client-side navigation.
-- **State Management**: `js/state/store.js` manages LocalStorage state.
-- **API Layer**: `js/api/api.js` handles fetch requests (simulated).
+- **Router**: `js/utils/router.js` handles client-side navigation and the route guard.
+- **State Management**: `js/state/store.js` manages the session token and auth helpers; the cart helpers live in `home.js` and `cart.js`.
+- **API Layer**: `js/api/api.js` wraps Fetch calls to the course account/order API.
 - **Pages**: Individual modules in `js/pages/` render the UI.
 
 ![Architecture Diagram](./architecture.png)
 *Figure 1: High-level frontend architecture.*
 
-For more details, see the Knowledge Base article `01 Project overview`.
+For the full module map and data flow, see [02 Architecture and data model](https://pm.kreosoft.ru/kb?doc=01a12f95-8e65-73d5-8427-552ef4c2d783). For a short overview, see [01 Project overview](https://pm.kreosoft.ru/kb?doc=01a0e657-5b82-710b-84e4-9e0d1e99201d).
 
 ## Project Structure
 ```text
@@ -40,26 +41,56 @@ js/
     store.js
   utils/
     router.js
+knowledge/
+  1.txt
+  2.txt
+```
 
 ## Main Features
 
-1. **User Authentication**: Secure registration and login interfaces with client-side form validation (email format, password length) and dynamic error handling.
-2. **Dynamic Food Menu**: Browse a curated list of dishes including detailed names, prices, and descriptions.
-3. **Real-time Search**: Instantly filter the food menu by dish name as the user types in the search input.
-4. **Category Filtering**: Filter dishes by categories (All, Meat, Vegetable) to improve the browsing experience.
-5. **Shopping Cart Management**: Seamlessly add items to the cart, with data persisted using the browser's LocalStorage.
-6. **Cart Modifications**: Increase or decrease item quantities, remove items entirely, and view real-time subtotal and total price calculations.
-7. **Clear Cart**: A dedicated button to empty the entire shopping cart, complete with a confirmation prompt to prevent accidental deletions.
-8. **Order History & Status**: View a detailed list of past orders. Each order displays a color-coded status badge (Green for Delivered, Orange for Pending/Ordered, Red for Cancelled).
-9. **User Profile**: View account details (name, email, phone, address) and securely log out of the session.
-10. **Mobile Responsive Design**: Fully responsive UI optimized for smaller screens (under 600px) using modern CSS media queries.
+1. **User Authentication**: Registration and login interfaces with client-side validation (email format, password length, required fields) and error messages.
+2. **Dynamic Food Menu**: Five dishes with names, prices, descriptions, and categories.
+3. **Real-time Search**: Filters the dish list by name as the user types in the search input.
+4. **Category Filtering**: Filters dishes by All, Meat, or Vegetable and combines the filter with the search term.
+5. **Shopping Cart Management**: Adds items to the cart and persists the cart in the browser's LocalStorage.
+6. **Cart Modifications**: Increases or decreases quantities, removes items, and recalculates the subtotal and total in real time.
+7. **Clear Cart**: Empties the cart after a confirmation prompt.
+8. **Order History & Status**: Shows the order list from the course API or a demo fallback order, with colour-coded status badges.
+9. **User Profile**: Displays the account fields from the profile endpoint and provides a Logout action.
+10. **Mobile Responsive Design**: Adjusts the layout for screens narrower than 600 px.
 
 ## How to Run
-See the Knowledge Base article 04 Local setup and troubleshooting for detailed instructions.
-1. Download all project files or clone the repository: git clone https://github.com/yan2138/food-delivery.git
-2.Open index.html directly with a modern web browser (Chrome, Edge, Firefox, etc.).
-3. Alternatively, run a local HTTP server: python -m http.server 8000
-4.All pages and functions can be used normally.
+
+See [04 Local setup and troubleshooting](https://pm.kreosoft.ru/kb?doc=01a0e659-2f7c-7a3f-b08a-51b095381455) for the full setup and troubleshooting notes.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yan2138/food-delivery.git
+   cd food-delivery
+   ```
+2. Serve the project over HTTP:
+   ```bash
+   python -m http.server 8000
+   ```
+3. Open `http://localhost:8000/` in a modern browser.
+
+Do not open `index.html` directly from the file system: the router uses the History API and expects an HTTP path such as `/`. Account, profile, and order pages also need the course API to be reachable.
+
+## Knowledge Base
+
+- [01 Project overview](https://pm.kreosoft.ru/kb?doc=01a0e657-5b82-710b-84e4-9e0d1e99201d)
+- [02 Architecture and data model](https://pm.kreosoft.ru/kb?doc=01a12f95-8e65-73d5-8427-552ef4c2d783)
+- [03 Data storage and API contract](https://pm.kreosoft.ru/kb?doc=01a2a15e-237f-7060-b064-c7e9178807a3)
+- [04 Local setup and troubleshooting](https://pm.kreosoft.ru/kb?doc=01a0e659-2f7c-7a3f-b08a-51b095381455)
+- [05 Verification and release checklist](https://pm.kreosoft.ru/kb?doc=01a186c6-3a82-7f50-aac8-f01fd9a2a4a3)
+- [06 Decision Record](https://pm.kreosoft.ru/kb?doc=01a186c2-28b9-75d5-9e48-6760c782d780)
+- [07 Tech stack and dependencies](https://pm.kreosoft.ru/kb?doc=01a2a15e-23c4-77ad-b210-86f2157ce28e)
+- [08 Authentication and route guard](https://pm.kreosoft.ru/kb?doc=01a2a15e-2406-79a7-b447-80c89415ecaa)
+- [09 Sources and definition of done](https://pm.kreosoft.ru/kb?doc=01a2a15e-244c-752e-bcba-67c8336ba1df)
 
 ## Notes
-This project uses LocalStorage to simulate shopping cart and order data for demonstration.
+- The cart is stored in LocalStorage under the `cart` key.
+- The session token is stored in LocalStorage under the `token` key.
+- Account, profile, and order data come from `https://food-delivery.int.kreosoft.space/api`; the orders page falls back to a demo order when the API returns nothing or fails.
+- The checkout flow clears the cart and navigates to the orders page; it does not create an order through the API.
+- The repository `knowledge/` folder contains starter text copies; the Kreo PM knowledge base is the source of truth.
