@@ -2,6 +2,14 @@
 
 Frontend study project for a food delivery service, built with pure native web technologies.
 
+## Quick Start
+
+1. Open a terminal in this folder and run `python -m http.server 8000`.
+2. Open `http://localhost:8000/` in a modern browser. Do not open `index.html` directly from the file system.
+3. Log in with the demo account: `demo@food.local` / `demo1234`.
+
+The demo account works without the course API. If the API is reachable, real accounts and orders are used as well.
+
 ## Technology Stack
 - **HTML5**
 - **CSS3**
