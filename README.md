@@ -20,7 +20,7 @@ The application follows a Single Page Application (SPA) architecture:
 ![Architecture Diagram](./architecture.png)
 *Figure 1: High-level frontend architecture.*
 
-For more details, see the Knowledge Base articles 01 Project overview and 02 Architecture and data model.
+For the full module map and data flow, see [02 Architecture and data model](https://pm.kreosoft.ru/kb?doc=01a12f95-8e65-73d5-8427-552ef4c2d783). For a short overview, see [01 Project overview](https://pm.kreosoft.ru/kb?doc=01a0e657-5b82-710b-84e4-9e0d1e99201d).
 
 ## Project Structure
 ```text
@@ -61,7 +61,7 @@ knowledge/
 
 ## How to Run
 
-See the Knowledge Base article 04 Local setup and troubleshooting for the full setup and troubleshooting notes.
+See [04 Local setup and troubleshooting](https://pm.kreosoft.ru/kb?doc=01a0e659-2f7c-7a3f-b08a-51b095381455) for the full setup and troubleshooting notes.
 
 1. Clone the repository:
    ```bash
@@ -75,6 +75,18 @@ See the Knowledge Base article 04 Local setup and troubleshooting for the full s
 3. Open `http://localhost:8000/` in a modern browser.
 
 Do not open `index.html` directly from the file system: the router uses the History API and expects an HTTP path such as `/`. Account, profile, and order pages also need the course API to be reachable.
+
+## Knowledge Base
+
+- [01 Project overview](https://pm.kreosoft.ru/kb?doc=01a0e657-5b82-710b-84e4-9e0d1e99201d)
+- [02 Architecture and data model](https://pm.kreosoft.ru/kb?doc=01a12f95-8e65-73d5-8427-552ef4c2d783)
+- [03 Data storage and API contract](https://pm.kreosoft.ru/kb?doc=01a2a15e-237f-7060-b064-c7e9178807a3)
+- [04 Local setup and troubleshooting](https://pm.kreosoft.ru/kb?doc=01a0e659-2f7c-7a3f-b08a-51b095381455)
+- [05 Verification and release checklist](https://pm.kreosoft.ru/kb?doc=01a186c6-3a82-7f50-aac8-f01fd9a2a4a3)
+- [06 Decision Record](https://pm.kreosoft.ru/kb?doc=01a186c2-28b9-75d5-9e48-6760c782d780)
+- [07 Tech stack and dependencies](https://pm.kreosoft.ru/kb?doc=01a2a15e-23c4-77ad-b210-86f2157ce28e)
+- [08 Authentication and route guard](https://pm.kreosoft.ru/kb?doc=01a2a15e-2406-79a7-b447-80c89415ecaa)
+- [09 Sources and definition of done](https://pm.kreosoft.ru/kb?doc=01a2a15e-244c-752e-bcba-67c8336ba1df)
 
 ## Notes
 - The cart is stored in LocalStorage under the `cart` key.
