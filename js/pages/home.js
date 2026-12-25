@@ -135,5 +135,6 @@ window.addToCart = function (id, name, price) {
   }
 
   saveLocalCart(cart);
+  updateCartCount();
   alert(`${name} added to cart!`);
 };
