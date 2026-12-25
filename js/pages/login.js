@@ -31,6 +31,15 @@ function renderLogin() {
       alert('Login failed: ' + err.message);
     }
   });
+
+  const demoLoginBtn = document.getElementById('demoLoginBtn');
+  if (demoLoginBtn) {
+    demoLoginBtn.addEventListener('click', () => {
+      document.getElementById('email').value = 'demo@food.local';
+      document.getElementById('password').value = 'demo1234';
+      document.getElementById('email').focus();
+    });
+  }
 }
 
 function navigate(path) {
