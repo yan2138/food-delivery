@@ -7,6 +7,17 @@ function saveLocalCart(cart) {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+function getCartItemCount() {
+  return getLocalCart().reduce((total, item) => total + Number(item.quantity || 0), 0);
+}
+
+function updateCartCount() {
+  const cartLink = document.getElementById('cartLink');
+  if (cartLink) {
+    cartLink.textContent = 'Cart (' + getCartItemCount() + ')';
+  }
+}
+
 // 新增：全局变量，用于记录当前的分类和搜索词
 let currentCategory = 'All';
 let currentSearch = '';
@@ -32,7 +43,7 @@ function renderHome() {
     <div id="dishList">Loading...</div>
     <hr>
     <p>
-      <a href="/cart" onclick="event.preventDefault(); navigate('/cart')">Cart</a> |
+      <a id="cartLink" href="/cart" onclick="event.preventDefault(); navigate('/cart')">Cart</a> |
       <a href="/profile" onclick="event.preventDefault(); navigate('/profile')">Profile</a>
     </p>
   `;
@@ -62,6 +73,7 @@ function renderHome() {
   });
 
   loadDishes(); 
+  updateCartCount();
 }
 
 function loadDishes() {
