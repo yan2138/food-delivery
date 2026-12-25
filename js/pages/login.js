@@ -7,6 +7,9 @@ function renderLogin() {
       <label>Email: <input type="email" id="email" required></label>
       <label>Password: <input type="password" id="password" required></label>
       <button type="submit">Login</button>
+      <button type="button" id="demoLoginBtn" class="demo-fill-btn" title="Fill the demo account email and password">
+        Use demo account
+      </button>
     </form>
     <p>No account? <a href="/registration" onclick="event.preventDefault(); navigate('/registration')">Register</a></p>
     <p style="font-size: 14px; color: #666;">
