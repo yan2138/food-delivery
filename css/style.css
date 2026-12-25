@@ -59,6 +59,12 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.demo-fill-btn {
+  background-color: #eee;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
 
 /* Responsive design for mobile devices (YAN-10) */
 @media (max-width: 600px) {
